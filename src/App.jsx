@@ -16,7 +16,6 @@ import SkeletonLoader from './components/site/SkeletonLoader';
 const loadScrollProgress = () => import('./components/site/ScrollProgress');
 const loadCustomCursor = () => import('./components/site/CustomCursor');
 const loadProjectsSection = () => import('./components/site/ProjectsSection');
-const loadClubsSection = () => import('./components/site/ClubsSection');
 const loadExperienceSection = () => import('./components/site/ExperienceSection');
 const loadContactSection = () => import('./components/site/ContactSection');
 const loadResumeModal = () => import('./components/site/ResumeModal');
@@ -24,7 +23,6 @@ const loadResumeModal = () => import('./components/site/ResumeModal');
 const ScrollProgress = lazy(loadScrollProgress);
 const CustomCursor = lazy(loadCustomCursor);
 const ProjectsSection = lazy(loadProjectsSection);
-const ClubsSection = lazy(loadClubsSection);
 const ExperienceSection = lazy(loadExperienceSection);
 const ContactSection = lazy(loadContactSection);
 const ResumeModal = lazy(loadResumeModal);
@@ -162,7 +160,6 @@ export default function App() {
       const warmModules = () => {
         const preloaders = [
           loadProjectsSection(),
-          loadClubsSection(),
           loadExperienceSection(),
           loadContactSection(),
           loadResumeModal(),
@@ -250,12 +247,6 @@ export default function App() {
         return (
           <Suspense fallback={<LazySectionFallback id="projects" />}>
             <ProjectsSection projects={portfolioData.projects} />
-          </Suspense>
-        );
-      case 'clubs':
-        return (
-          <Suspense fallback={<LazySectionFallback id="clubs" />}>
-            <ClubsSection clubs={portfolioData.clubs} />
           </Suspense>
         );
       case 'experience':

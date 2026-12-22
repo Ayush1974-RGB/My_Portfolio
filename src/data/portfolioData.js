@@ -47,7 +47,6 @@ export const portfolioData = {
     { id: 'skills', label: 'Skills' },
     { id: 'learning', label: 'Growth' },
     { id: 'projects', label: 'Projects' },
-    { id: 'clubs', label: 'Volunteering' },
     { id: 'experience', label: 'Journey' },
   ],
   hero: {
@@ -250,61 +249,6 @@ export const portfolioData = {
     ],
     note:
       'My focus: connect models, data, APIs, and interfaces into useful products.',
-  },
-  clubs: {
-    label: 'Volunteer Experience',
-    title: 'Leading, organizing, and helping others build.',
-    introduction:
-      'I support technical events, student learning, and teams that bring ideas to life.',
-    overviewTitle: 'Technical leadership, from plan to delivery.',
-    overviewDescription:
-      'Workshops, coordination, and hands-on support for AI and programming communities.',
-    stats: [
-      { value: '02+', label: 'Club roles', valueClassName: 'text-foreground' },
-      { value: '200+', label: 'Participants supported', valueClassName: 'text-accent' },
-      { value: 'Many', label: 'Events volunteered', valueClassName: 'text-foreground' },
-    ],
-    focusAreas: [
-      'Supporting technical events and workshops with setup, troubleshooting, participant guidance, and smooth execution.',
-      'Volunteering across management work such as coordination, registrations, on-ground flow, communication, and event operations.',
-      'Contributing to both AIML Hub and AI Tronics Hub through AI/programming activities, student support, and digital learning content.',
-    ],
-    roles: [
-       {
-        eyebrow: 'Leadership + operations',
-        title: 'Chief of Execution',
-        org: 'AI Tronics Hub',
-        period: '2026- Present',
-        location: 'Student technical and management community',
-        summary:
-          'Leading execution for AI Tronics Hub by coordinating planning, operations, event delivery, volunteer responsibilities, and technical support across club activities.',
-        points: [
-          'Coordinate event execution from planning to on-ground delivery across technical and management activities',
-          'Assign responsibilities, track readiness, and help volunteers stay aligned during events',
-          'Support technical workshops, programming sessions, and participant guidance when needed',
-          'Contributed to online C++ workshops, practice-based learning, and digital technical content',
-          'Worked on communication, logistics, troubleshooting, and post-event follow-up for smoother club operations',
-        ],
-        tags: ['Chief of Execution', 'Leadership', 'Operations', 'Technical Events', 'Management'],
-      },
-      {
-        eyebrow: 'AI + event execution',
-        title: 'AIML Hub Volunteer',
-        org: 'AIML Hub',
-        period: '2025',
-        location: 'Technical and management events',
-        summary:
-          'Supported AIML Hub across technical sessions and event management work, helping with planning, setup, participant support, and smooth on-ground execution.',
-        points: [
-          'Volunteered in multiple AI-ML and programming events, workshops, and student activities',
-          'Helped manage registrations, coordination, communication, setup, and event flow',
-          'Guided participants during technical activities and supported troubleshooting during sessions',
-          'Contributed to both technical delivery and management responsibilities so events could run smoothly',
-        ],
-        tags: ['AI-ML', 'Event Management', 'Workshops', 'Coordination'],
-      },
-     
-    ],
   },
   projects: {
     label: 'Projects',
