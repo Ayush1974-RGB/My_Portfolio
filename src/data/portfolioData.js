@@ -28,7 +28,7 @@ export const portfolioData = {
   profile: {
     name: 'Ayush Singhal',
     initials: 'AS',
-    role: 'AI-ML & Full-Stack Developer',
+    role: 'AI/ML Engineer | Full-Stack Developer',
     secondaryRole: 'Integrated CSE Student Building AI-Driven Full-Stack Applications',
     location: 'Delhi, India / JIIT Noida',
     email: emailAddress,
@@ -53,37 +53,38 @@ export const portfolioData = {
     { id: 'experience', label: 'Journey' },
   ],
   hero: {
-    eyebrow: 'Full-Stack Developer / AI-ML / Data Science',
+    eyebrow: 'AI/ML Engineer / Full-Stack Developer',
     title: 'Ayush Singhal',
-    subtitle: 'AI-ML and full-stack developer building intelligent systems, prediction platforms, and practical data-driven applications.',
+    subtitle: 'I build end-to-end AI systems and production-ready full-stack applications.',
     description:
-      'Integrated Computer Science student at JIIT Noida with hands-on experience in TensorFlow, Scikit-learn, Flask, React, full-stack web development, and applied machine learning projects.',
+      'From Python ML/DL pipelines with TensorFlow, Scikit-learn, and XGBoost to React, Next.js, Node.js, and FastAPI products, I turn ideas into deployed, real-time user experiences.',
     whyMe:
-      'I build AI-ML ideas as complete full-stack products, connecting model logic, REST APIs, databases, React interfaces, and deployment-ready user flows.',
+      'I connect model pipelines, real-time APIs, databases, and responsive interfaces to ship intelligent systems from concept to deployment.',
     badges: [
       'Python',
       'TensorFlow',
+      'TensorFlow.js',
       'Scikit-learn',
-      'Flask',
-      'FastAPI',
+      'XGBoost',
       'React',
-      'JavaScript',
-      'REST APIs',
-      'MySQL',
-      'Full Stack',
+      'Next.js',
+      'Node.js',
+      'FastAPI',
+      'LangChain',
+      'RAG',
     ],
     callouts: [
       {
         label: 'What I build',
-        value: 'AI-powered full-stack platforms that turn models into usable web experiences with clear prediction flows and fast feedback.',
+        value: 'End-to-end AI products, from model and sensor data pipelines to real-time APIs and polished web experiences.',
       },
       {
         label: 'Current focus',
-        value: 'Strengthening machine learning, deep learning, NLP, full-stack development, data preprocessing, and real-world model deployment skills.',
+        value: 'Agentic AI with LangChain and LangGraph, local LLMs with Ollama, and real-time pose detection with TensorFlow.js.',
       },
       {
         label: 'Best fit',
-        value: 'AI-ML, full-stack, data science, Python, and software development opportunities where applied learning and execution matter.',
+        value: 'AI/ML engineering and full-stack roles focused on building intelligent, real-time applications.',
       },
     ],
   },
@@ -180,70 +181,86 @@ export const portfolioData = {
   },
   skills: {
     label: 'What I Do',
-    title: 'AI-ML and full-stack development backed by Python, data science tooling, and web implementation.',
+    title: 'AI/ML engineering and full-stack development across data, models, and real-time products.',
     introduction:
-      'My strengths span machine learning, backend model APIs, frontend development, databases, and the tools needed to experiment, analyze, and ship full-stack AI projects.',
+      'My technical toolkit spans programming languages, machine learning and data science, modern frontend and backend frameworks, databases, and real-time integrations.',
     categories: [
       {
         index: '01',
         eyebrow: 'Languages',
-        title: 'Programming and development foundations',
+        title: 'Programming languages and developer tools',
         description:
-          'Core languages and workflow tools I use while building projects, notebooks, and application logic.',
-        items: ['Python, C, C++, and Java', 'Git and GitHub', 'Jupyter Notebook and Linux'],
+          'Languages and everyday tools I use to build applications, experiment with models, and manage development workflows.',
+        items: [
+          'Python, Java, C, and C++',
+          'JavaScript and TypeScript',
+          'Git, GitHub, and Linux',
+          'Jupyter Notebook',
+        ],
       },
       {
         index: '02',
         eyebrow: 'AI & Data',
-        title: 'Machine learning and data science tools',
+        title: 'AI, machine learning, and data',
         description:
-          'Libraries and frameworks I use for preprocessing, visualization, modeling, and AI experimentation.',
+          'Frameworks, libraries, and methods for model development, data preparation, computer vision, and agentic AI.',
         highlighted: true,
-        items: ['NumPy, Pandas, Matplotlib, Seaborn', 'Scikit-learn and SciPy', 'TensorFlow, Machine Learning, and Artificial Intelligence'],
+        items: [
+          'TensorFlow, TensorFlow.js, Scikit-learn, XGBoost, and Random Forest',
+          'OpenCV, Pandas, NumPy, Matplotlib, Seaborn, and SciPy',
+          'Deep Learning, NLP, CNNs, and Pose Detection',
+          'Agentic AI, LangChain, LangGraph, RAG, and Ollama',
+        ],
       },
       {
         index: '03',
         eyebrow: 'Web Stack',
-        title: 'Full-stack web development',
+        title: 'Frontend, backend, and platforms',
         description:
-          'Tools I use to connect model logic with usable web products, backend services, and persistent data workflows.',
-        items: ['HTML, CSS, JavaScript, and React', 'Flask, FastAPI, and REST APIs', 'MySQL and database-backed workflows'],
+          'Frameworks and services I use to connect responsive interfaces, APIs, real-time communication, and persistent data.',
+        items: [
+          'React, Next.js, HTML5, CSS3, Three.js, Tailwind CSS, and Streamlit',
+          'Node.js, Express.js, Flask, and FastAPI',
+          'REST APIs, Socket.IO, and WebSockets',
+          'MySQL, SQLite, and MongoDB',
+          'Android and Twilio',
+        ],
       },
     ],
   },
   currentlyLearning: {
-    label: 'Currently Learning',
-    title: 'Going deeper into AI systems, model quality, and production-minded machine learning workflows.',
+    label: 'Growth',
+    title: 'Deepening the skills behind intelligent, real-time full-stack products.',
     introduction:
-      'My learning path is focused on strengthening the model, data, and application layers behind useful AI products.',
+      'I continue to grow through hands-on work across agentic AI, real-time machine learning, API engineering, and modern web applications.',
     highlights: [
       {
-        eyebrow: 'ML',
-        title: 'Machine learning model development',
+        eyebrow: 'AGENTIC AI',
+        title: 'LLM agents and orchestration',
         description:
-          'Improving my understanding of model selection, evaluation, feature engineering, and real-world prediction workflows.',
+          'Exploring agentic AI and RAG workflows with LangChain, LangGraph, and local Ollama-served models to build useful, auditable applications.',
       },
       {
-        eyebrow: 'DL',
-        title: 'Deep learning and CNNs',
+        eyebrow: 'REAL-TIME ML',
+        title: 'Pose detection and live inference',
         description:
-          'Building stronger foundations in image-based models, TensorFlow workflows, and performance-aware inference.',
+          'Building on TensorFlow.js pose detection and movement tracking, with responsive data streaming through Socket.IO and WebSockets.',
       },
       {
-        eyebrow: 'NLP',
-        title: 'Natural language processing',
+        eyebrow: 'FULL STACK',
+        title: 'Modern application engineering',
         description:
-          'Learning NLP concepts through bootcamp work and hands-on projects that connect text data with practical applications.',
+          'Growing across React and Next.js interfaces and Node.js, Express.js, and FastAPI services to deliver complete product flows.',
       },
       {
-        eyebrow: 'APIs',
-        title: 'Deployable AI backends',
+        eyebrow: 'DATA & INTEGRATION',
+        title: 'Connected application workflows',
         description:
-          'Sharpening how I structure Flask and FastAPI services for preprocessing, inference, and clear result delivery.',
+          'Strengthening end-to-end workflows that connect MySQL, SQLite, and MongoDB with APIs and integrations such as Twilio.',
       },
     ],
     note:
-      'This path is shaping the kind of developer I want to become: someone who can build intelligent systems from model logic to backend services and user experience.',
+      'My growth is focused on bringing models, real-time data, APIs, and user-facing products together into complete, practical systems.',
   },
   clubs: {
     label: 'Volunteer Experience',
