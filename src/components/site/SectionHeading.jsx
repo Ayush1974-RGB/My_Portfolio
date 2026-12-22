@@ -25,7 +25,7 @@ function SectionHeading({
         split="words"
         delayChildren={0.06}
         stagger={0.045}
-        className={`mt-5 max-w-[16ch] text-balance text-[clamp(2.05rem,8vw,5.35rem)] font-bold leading-[0.94] tracking-[-0.06em] text-foreground sm:mt-6 ${
+        className={`mt-5 max-w-[21ch] text-balance text-[clamp(2.05rem,7vw,4.7rem)] font-bold leading-[0.96] tracking-[-0.06em] text-foreground sm:mt-6 ${
           centered ? 'mx-auto' : ''
         } ${titleClassName}`.trim()}
       />

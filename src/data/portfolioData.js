@@ -55,11 +55,11 @@ export const portfolioData = {
   hero: {
     eyebrow: 'AI/ML Engineer / Full-Stack Developer',
     title: 'Ayush Singhal',
-    subtitle: 'I build end-to-end AI systems and production-ready full-stack applications.',
+    subtitle: 'AI that moves from model to real-world product.',
     description:
-      'From Python ML/DL pipelines with TensorFlow, Scikit-learn, and XGBoost to React, Next.js, Node.js, and FastAPI products, I turn ideas into deployed, real-time user experiences.',
+      'I build intelligent, real-time products with Python, TensorFlow, React, and modern APIs.',
     whyMe:
-      'I connect model pipelines, real-time APIs, databases, and responsive interfaces to ship intelligent systems from concept to deployment.',
+      'From data and models to APIs and UI, I build the whole product.',
     badges: [
       'Python',
       'TensorFlow',
@@ -76,118 +76,111 @@ export const portfolioData = {
     callouts: [
       {
         label: 'What I build',
-        value: 'End-to-end AI products, from model and sensor data pipelines to real-time APIs and polished web experiences.',
+        value: 'Real-time AI products connecting models, sensors, APIs, and clean interfaces.',
       },
       {
         label: 'Current focus',
-        value: 'Agentic AI with LangChain and LangGraph, local LLMs with Ollama, and real-time pose detection with TensorFlow.js.',
+        value: 'Agentic AI, RAG, and real-time ML with LangChain, LangGraph, Ollama, and TensorFlow.js.',
       },
       {
         label: 'Best fit',
-        value: 'AI/ML engineering and full-stack roles focused on building intelligent, real-time applications.',
+        value: 'AI/ML and full-stack roles building useful, intelligent products.',
       },
     ],
   },
   keyHighlights: {
     label: 'Key Highlights',
-    title: 'A quick snapshot of the AI, full-stack, data, and product work behind this portfolio.',
+    title: 'Built to solve. Measured in impact.',
     description:
-      'A recruiter-friendly view of Ayush\'s machine learning projects, full-stack delivery, technical volunteering, and growing AI development direction.',
+      'AI projects, platform usage, and technical leadership at a glance.',
     items: [
       {
         value: '05+',
         label: 'Featured AI Projects',
-        description: 'Applied builds across skin analysis, model inference, prediction workflows, and AI-backed full-stack web platforms.',
+        description: 'Skin analysis, prediction pipelines, and model-backed products.',
       },
       {
         value: '100+',
         label: 'Platform Users',
-        description: 'PredictX AI Portal was built to help users generate predictions without needing machine learning expertise.',
+        description: 'PredictX makes machine learning predictions accessible to everyday users.',
       },
       {
         value: '50+',
         label: 'Concurrent Users',
-        description: 'AI Derma integrates Flask and React for instant prediction feedback under concurrent usage.',
+        description: 'AI Derma delivers fast predictions to concurrent users.',
       },
       {
         value: '200+',
         label: 'Workshop Participants',
-        description: 'Supported technical events, workshops, troubleshooting, and student learning through volunteer roles.',
+        description: 'Technical events, workshops, and student support.',
       },
     ],
   },
   about: {
     label: 'How I Work',
-    title: 'Full-stack development shaped by AI-ML thinking, clean APIs, and usable product experiences.',
+    title: 'I turn AI ideas into useful products.',
     introduction:
-      'My approach combines AI-ML model work with full-stack engineering, so ideas can move from data and backend logic into usable, responsive web applications.',
+      'Models, APIs, and interfaces, designed as one connected experience.',
     mantra:
-      'I care about systems that are intelligent under the hood, reliable in the backend, clear on the frontend, and simple for real users to interact with.',
+      'Smart systems. Reliable backends. Interfaces people enjoy using.',
     paragraphs: [
-      'I am an Integrated Computer Science student with a strong interest in Artificial Intelligence, Machine Learning, and full-stack product development.',
-      'I like building across the complete flow: preparing data, training or integrating models, creating APIs, connecting databases, and designing frontend interfaces that make the result easy to use.',
+      'I am an Integrated CSE student building at the intersection of AI, machine learning, and full-stack development.',
+      'I take ideas from data and model pipelines through APIs and databases to clear, responsive interfaces.',
     ],
     watermark: 'AI + FULL STACK',
     facts: [
       { label: 'Based in', value: 'Delhi, India' },
-      { label: 'Core lens', value: 'AI-ML and full-stack development with product-ready implementation' },
+      { label: 'Core lens', value: 'AI + full-stack product engineering' },
     ],
     strengths: [
       {
         title: 'AI-ML foundations',
-        description: 'I build model-backed projects using TensorFlow, Scikit-learn, preprocessing, feature engineering, and prediction pipelines.',
+        description: 'Building TensorFlow and Scikit-learn models, from data preparation to prediction.',
       },
       {
         title: 'Backend and APIs',
-        description: 'I use Flask, FastAPI, REST patterns, and database-backed workflows to connect application logic with model inference and result handling.',
+        description: 'Connecting model inference to applications with Flask, FastAPI, and REST APIs.',
       },
       {
         title: 'Frontend delivery',
-        description: 'I use React, HTML, CSS, and JavaScript to turn AI and backend workflows into responsive interfaces people can actually use.',
+        description: 'Making complex workflows clear through responsive React interfaces.',
       },
     ],
   },
   securityFocus: {
     label: 'AI Focus',
-    title: 'My technical direction sits at the intersection of models, APIs, data, and user-facing AI tools.',
+    title: 'AI systems, from data to product.',
     introduction:
-      'I am building depth across the practical layers needed to turn machine learning concepts into working applications.',
+      'I work across models, data, APIs, and user-facing AI.',
     items: [
       {
         eyebrow: '01 / Models',
         title: 'Machine learning and deep learning',
         description:
-          'I work with Scikit-learn and TensorFlow to build prediction systems, classification workflows, and CNN-based image analysis models.',
+          'Building prediction and image-analysis workflows with Scikit-learn and TensorFlow.',
       },
       {
         eyebrow: '02 / Data',
         title: 'Preprocessing and feature engineering',
-        description:
-          'I focus on resizing, normalization, noise reduction, feature engineering, and data preparation because model quality starts before training.',
+        description: 'Preparing and shaping data through preprocessing and feature engineering.',
       },
       {
         eyebrow: '03 / APIs',
         title: 'Model inference services',
-        description:
-          'I use Flask and FastAPI to expose model predictions through modular APIs with clear request handling and low-latency feedback.',
+        description: 'Serving model inference through clear, responsive Flask and FastAPI APIs.',
       },
       {
         eyebrow: '04 / Product',
         title: 'Accessible full-stack AI experiences',
-        description:
-          'I care about making AI tools usable through clean interfaces, connected backends, instant prediction feedback, and features such as voice interaction.',
+        description: 'Turning AI capabilities into accessible, responsive user experiences.',
       },
     ],
   },
   skills: {
-    label: 'What I Do',
-    title: 'AI/ML engineering and full-stack development across data, models, and real-time products.',
-    introduction:
-      'My technical toolkit spans programming languages, machine learning and data science, modern frontend and backend frameworks, databases, and real-time integrations.',
+    label: 'What I Use',
     categories: [
       {
         index: '01',
-        eyebrow: 'Languages',
         title: 'Programming languages and developer tools',
         description:
           'Languages and everyday tools I use to build applications, experiment with models, and manage development workflows.',
@@ -200,7 +193,6 @@ export const portfolioData = {
       },
       {
         index: '02',
-        eyebrow: 'AI & Data',
         title: 'AI, machine learning, and data',
         description:
           'Frameworks, libraries, and methods for model development, data preparation, computer vision, and agentic AI.',
@@ -214,7 +206,6 @@ export const portfolioData = {
       },
       {
         index: '03',
-        eyebrow: 'Web Stack',
         title: 'Frontend, backend, and platforms',
         description:
           'Frameworks and services I use to connect responsive interfaces, APIs, real-time communication, and persistent data.',
@@ -230,46 +221,46 @@ export const portfolioData = {
   },
   currentlyLearning: {
     label: 'Growth',
-    title: 'Deepening the skills behind intelligent, real-time full-stack products.',
+    title: 'Building what’s next in AI.',
     introduction:
-      'I continue to grow through hands-on work across agentic AI, real-time machine learning, API engineering, and modern web applications.',
+      'Growing through agentic AI, real-time ML, and full-stack systems.',
     highlights: [
       {
         eyebrow: 'AGENTIC AI',
         title: 'LLM agents and orchestration',
         description:
-          'Exploring agentic AI and RAG workflows with LangChain, LangGraph, and local Ollama-served models to build useful, auditable applications.',
+          'Combining LangChain, LangGraph, RAG, and local Ollama models into practical AI workflows.',
       },
       {
         eyebrow: 'REAL-TIME ML',
         title: 'Pose detection and live inference',
         description:
-          'Building on TensorFlow.js pose detection and movement tracking, with responsive data streaming through Socket.IO and WebSockets.',
+          'Applying TensorFlow.js pose detection with Socket.IO and WebSocket data streaming.',
       },
       {
         eyebrow: 'FULL STACK',
         title: 'Modern application engineering',
         description:
-          'Growing across React and Next.js interfaces and Node.js, Express.js, and FastAPI services to deliver complete product flows.',
+          'Building product flows with React, Next.js, Node.js, Express.js, and FastAPI.',
       },
       {
         eyebrow: 'DATA & INTEGRATION',
         title: 'Connected application workflows',
         description:
-          'Strengthening end-to-end workflows that connect MySQL, SQLite, and MongoDB with APIs and integrations such as Twilio.',
+          'Connecting MySQL, SQLite, and MongoDB with APIs and integrations like Twilio.',
       },
     ],
     note:
-      'My growth is focused on bringing models, real-time data, APIs, and user-facing products together into complete, practical systems.',
+      'My focus: connect models, data, APIs, and interfaces into useful products.',
   },
   clubs: {
     label: 'Volunteer Experience',
-    title: 'Technical and management communities where I support events, workshops, and execution.',
+    title: 'Leading, organizing, and helping others build.',
     introduction:
-      'These roles show how I contribute beyond projects: helping organize technical activity, managing event flow, supporting students, troubleshooting, and creating learning content.',
-    overviewTitle: 'Volunteer roles that sharpen communication, execution, management, and technical support.',
+      'I support technical events, student learning, and teams that bring ideas to life.',
+    overviewTitle: 'Technical leadership, from plan to delivery.',
     overviewDescription:
-      'Together these experiences strengthen how I explain technical ideas, coordinate teams, support participants, manage event logistics, and handle practical delivery around AI and programming communities.',
+      'Workshops, coordination, and hands-on support for AI and programming communities.',
     stats: [
       { value: '02+', label: 'Club roles', valueClassName: 'text-foreground' },
       { value: '200+', label: 'Participants supported', valueClassName: 'text-accent' },
@@ -319,9 +310,9 @@ export const portfolioData = {
   },
   projects: {
     label: 'Projects',
-    title: 'Featured Projects',
+    title: 'Selected Projects',
     subtitle:
-      'A focused selection of AI, machine learning, and full-stack projects where model development, APIs, data preprocessing, and web delivery come together.',
+      'AI, real-time, and full-stack projects built for practical use.',
     items: [
       {
         index: '01',
@@ -419,12 +410,12 @@ export const portfolioData = {
   },
   experience: {
     label: 'Why It Matters',
-    title: 'The broader signals behind my AI-ML and full-stack direction are visible across leadership, projects, education, and technical learning.',
+    title: 'Built, led, and learned along the way.',
     introduction:
-      'This timeline connects my club leadership, applied projects, student community work, education, and certifications into one clearer story of growth.',
-    sidebarTitle: 'Impact comes from combining study, projects, and practical delivery.',
+      'A snapshot of my projects, leadership, education, and technical growth.',
+    sidebarTitle: 'Learning meets delivery.',
     sidebarDescription:
-      'The milestones on the right focus on execution leadership, project delivery, academic foundations, and focused learning in full-stack AI development.',
+      'Key milestones in AI projects, education, and technical leadership.',
     signalStats: [
       { value: '02', label: 'AI builds', valueClassName: 'text-foreground' },
       { value: '04', label: 'Core signals', valueClassName: 'text-accent' },
@@ -508,16 +499,15 @@ export const portfolioData = {
   },
   contact: {
     label: 'How To Reach Me',
-    title: 'Available for AI-ML, full-stack, data science, Python, and software development opportunities.',
-    ctaText: "Let's build something intelligent and useful.",
-    cta: "Let's build something intelligent and useful.",
+    title: "Let's build something useful.",
+    ctaText: 'Have an idea? Let’s make it real.',
+    cta: 'Have an idea? Let’s make it real.',
     description:
-      'I am looking for opportunities where I can contribute machine learning implementation, full-stack development, Python development, API integration, and AI product thinking.',
-    note: 'Email is the fastest way to reach me. You can also review my work on GitHub, connect on LinkedIn, or open my resume directly below.',
+      'Open to AI/ML and full-stack opportunities. Reach out and let’s talk.',
+    note: 'Email is best. Find me on GitHub and LinkedIn, or view my resume.',
     primaryActionLabel: 'Email Me',
     secondaryActionLabel: 'View Resume',
-    highlight:
-      'Open to AI-ML projects, full-stack internships, data science roles, and technically ambitious collaborations involving intelligent systems.',
+    highlight: 'Open to AI/ML, full-stack, and data-focused roles.',
     availabilityItems: [
       {
         label: 'Based In',
@@ -525,7 +515,7 @@ export const portfolioData = {
       },
       {
         label: 'Looking For',
-        value: 'AI-ML, full-stack, data science, Python, and software development opportunities',
+        value: 'AI/ML and full-stack opportunities',
       },
       {
         label: 'Response Time',

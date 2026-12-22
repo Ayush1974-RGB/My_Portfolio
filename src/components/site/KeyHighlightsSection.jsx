@@ -27,7 +27,7 @@ function KeyHighlightsSection({ keyHighlights }) {
               text={keyHighlights.title}
               split="words"
               stagger={0.045}
-              className="mt-6 max-w-[16ch] text-balance text-[clamp(2.15rem,8vw,4.3rem)] font-bold leading-[0.94] tracking-[-0.06em] text-foreground sm:mt-7"
+              className="mt-6 max-w-[21ch] text-balance text-[clamp(2.15rem,7vw,4rem)] font-bold leading-[0.96] tracking-[-0.06em] text-foreground sm:mt-7"
             />
           </Reveal.Item>
 

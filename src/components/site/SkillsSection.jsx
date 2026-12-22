@@ -22,19 +22,9 @@ function SkillsSection({ skills }) {
           centered
         />
 
-        <div className="mt-9 flex flex-wrap items-center justify-center gap-3 text-[0.68rem] font-semibold uppercase tracking-[0.24em] text-foreground-muted">
-          {skills.categories.map((category, index) => (
-            <div key={category.title} className="inline-flex items-center gap-3 rounded-full border border-border bg-background/72 px-3 py-1.5">
-              <span>{category.eyebrow}</span>
-              {index < skills.categories.length - 1 ? (
-                <span className="h-px w-6 bg-gradient-to-r from-accent/55 to-transparent" aria-hidden="true" />
-              ) : null}
-            </div>
-          ))}
-        </div>
 
         <ScrollScene intensity="medium">
-          <StaggerGroup className="mt-12 grid gap-5 sm:mt-16 md:grid-cols-2 xl:grid-cols-[0.92fr_1.16fr_0.92fr] xl:items-start" stagger={0.1}>
+          <StaggerGroup className="mt-12 grid gap-3 sm:mt-16 md:grid-cols-2 xl:grid-cols-[0.92fr_1.16fr_0.92fr] xl:items-start" stagger={0.1}>
             {skills.categories.map((category, index) => {
               const isHighlighted = Boolean(category.highlighted);
               const offsetClass =

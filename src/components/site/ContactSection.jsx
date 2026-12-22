@@ -82,7 +82,7 @@ function ContactSection({ contact, onOpenResume, enableOrbitalScene = true }) {
                   text={contact.title}
                   split="words"
                   stagger={0.045}
-                  className="mt-6 max-w-[13ch] text-[clamp(2.35rem,9vw,5.2rem)] font-bold leading-[0.92] tracking-[-0.06em] text-foreground sm:mt-7"
+                  className="mt-6 max-w-[16ch] text-[clamp(2.15rem,7.5vw,4.6rem)] font-bold leading-[0.96] tracking-[-0.06em] text-foreground sm:mt-7"
                 />
               </Reveal.Item>
 
