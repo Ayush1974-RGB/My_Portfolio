@@ -4,7 +4,8 @@ import { flushSync } from 'react-dom';
 const THEME_KEY = 'portfolio-theme';
 const THEME_TRANSITION_CLASS = 'theme-transitioning';
 const THEME_TRANSITION_DURATION = 420;
-const THEME_TRANSITION_EASE = 'cubic-bezier(0.22, 1, 0.36, 1)';
+const THEME_REVEAL_DURATION = 1300;
+const THEME_REVEAL_EASE = 'cubic-bezier(0.42, 0, 0.58, 1)';
 const THEME_VIEW_TRANSITION_CLASS = 'theme-view-transitioning';
 const THEME_COLOR_META_SELECTOR = 'meta[name="theme-color"][data-dynamic-theme-color]';
 const THEME_COLOR_BY_THEME = {
@@ -98,23 +99,48 @@ function animateThemeReveal(origin) {
   }
 
   const root = document.documentElement;
-  const x = origin?.x ?? window.innerWidth / 2;
-  const y = origin?.y ?? window.innerHeight / 2;
-  const revealRadius = Math.hypot(
-    Math.max(x, window.innerWidth - x),
-    Math.max(y, window.innerHeight - y)
-  );
+  const width = window.innerWidth;
+  const height = window.innerHeight;
+  const x = origin?.x ?? width / 2;
+  const y = origin?.y ?? height / 2;
+
+  const cornerDistances = [
+    Math.hypot(x, y),
+    Math.hypot(width - x, y),
+    Math.hypot(x, height - y),
+    Math.hypot(width - x, height - y),
+  ];
+
+  const maxCornerDistance = Math.max(...cornerDistances);
+  const pointCount = 64;
+
+  const createInkPolygon = (radius) => {
+    const points = Array.from({ length: pointCount }, (_, index) => {
+      const angle = (index / pointCount) * Math.PI * 2;
+      const irregularity =
+        1 +
+        0.075 * Math.sin(angle * 5 + 0.4) +
+        0.04 * Math.sin(angle * 9 + 1.7) +
+        0.02 * Math.sin(angle * 15 + 2.3);
+      const pointRadius = radius * irregularity;
+      const pointX = x + Math.cos(angle) * pointRadius;
+      const pointY = y + Math.sin(angle) * pointRadius;
+
+      return `${((pointX / width) * 100).toFixed(2)}% ${((pointY / height) * 100).toFixed(2)}%`;
+    });
+
+    return `polygon(${points.join(', ')})`;
+  };
 
   root.animate(
+    [
+      { clipPath: createInkPolygon(1) },
+      { clipPath: createInkPolygon(maxCornerDistance * 1.25) },
+    ],
     {
-      clipPath: [
-        `circle(1.5rem at ${x}px ${y}px)`,
-        `circle(${revealRadius}px at ${x}px ${y}px)`,
-      ],
-    },
-    {
-      duration: THEME_TRANSITION_DURATION,
-      easing: THEME_TRANSITION_EASE,
+      duration: THEME_REVEAL_DURATION,
+      easing: THEME_REVEAL_EASE,
+      fill: 'both',
       pseudoElement: '::view-transition-new(root)',
     }
   );
