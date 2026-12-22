@@ -8,9 +8,7 @@ import HeroSection from './components/site/HeroSection';
 import SitePreloader from './components/site/SitePreloader';
 import SignalTape from './components/site/SignalTape';
 import KeyHighlightsSection from './components/site/KeyHighlightsSection';
-import AboutSection from './components/site/AboutSection';
 import SkillsSection from './components/site/SkillsSection';
-import SecurityMindsetSection from './components/site/SecurityMindsetSection';
 import CurrentlyLearningSection from './components/site/CurrentlyLearningSection';
 import SiteFooter from './components/site/SiteFooter';
 import SkeletonLoader from './components/site/SkeletonLoader';
@@ -244,12 +242,8 @@ export default function App() {
     switch (activePageId) {
       case 'hero':
         return homePage;
-      case 'about':
-        return <AboutSection profile={portfolioData.profile} about={portfolioData.about} />;
       case 'skills':
         return <SkillsSection skills={portfolioData.skills} />;
-      case 'security':
-        return <SecurityMindsetSection securityFocus={portfolioData.securityFocus} />;
       case 'learning':
         return <CurrentlyLearningSection learning={portfolioData.currentlyLearning} />;
       case 'projects':

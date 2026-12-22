@@ -44,9 +44,7 @@ export const portfolioData = {
   },
   navigation: [
     { id: 'hero', label: 'Home' },
-    { id: 'about', label: 'Approach' },
     { id: 'skills', label: 'Skills' },
-    { id: 'security', label: 'AI Focus' },
     { id: 'learning', label: 'Growth' },
     { id: 'projects', label: 'Projects' },
     { id: 'clubs', label: 'Volunteering' },
