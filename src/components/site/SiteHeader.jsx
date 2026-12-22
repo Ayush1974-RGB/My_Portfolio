@@ -1,11 +1,13 @@
 import { AnimatePresence, motion as Motion, useReducedMotion } from 'framer-motion';
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import ThemeToggle from './ThemeToggle';
 import Magnetic from './Magnetic';
 import { MOTION_EASE } from './motion';
 
 const LOGO_MAGNET_RADIUS = 100;
 const LOGO_MAGNET_STRENGTH = 18;
+const MENU_TETHER_LENGTH = 6 * (96 / 2.54);
 
 export default function SiteHeader({
   theme,
@@ -18,9 +20,15 @@ export default function SiteHeader({
 }) {
   const [hoveredId, setHoveredId] = useState(null);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [menuPosition, setMenuPosition] = useState(null);
   const [scrolled, setScrolled] = useState(false);
   const [headerHidden, setHeaderHidden] = useState(false);
   const logoCircleRef = useRef(null);
+  const menuRegionRef = useRef(null);
+  const menuPanelRef = useRef(null);
+  const menuTetherRef = useRef(null);
+  const menuCloseTimeoutRef = useRef(null);
+  const menuButtonRef = useRef(null);
   const lastScrollYRef = useRef(0);
   const prefersReducedMotion = useReducedMotion();
   const highlightedId = hoveredId ?? activeId;
@@ -57,13 +65,6 @@ export default function SiteHeader({
   }, [menuOpen]);
 
   useEffect(() => {
-    document.body.style.overflow = menuOpen ? 'hidden' : '';
-    return () => {
-      document.body.style.overflow = '';
-    };
-  }, [menuOpen]);
-
-  useEffect(() => {
     if (!menuOpen) {
       return undefined;
     }
@@ -77,6 +78,45 @@ export default function SiteHeader({
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [menuOpen]);
+
+  useEffect(() => {
+    if (!menuOpen) {
+      return undefined;
+    }
+
+    const closeIfOutside = (event) => {
+      const target = event.target;
+
+      if (
+        !(target instanceof Node) ||
+        menuRegionRef.current?.contains(target) ||
+        menuPanelRef.current?.contains(target) ||
+        menuTetherRef.current?.contains(target)
+      ) {
+        return;
+      }
+
+      setHoveredId(null);
+      setMenuOpen(false);
+    };
+
+    document.addEventListener('pointerdown', closeIfOutside);
+    document.addEventListener('focusin', closeIfOutside);
+
+    return () => {
+      document.removeEventListener('pointerdown', closeIfOutside);
+      document.removeEventListener('focusin', closeIfOutside);
+    };
+  }, [menuOpen]);
+
+  useEffect(
+    () => () => {
+      if (menuCloseTimeoutRef.current !== null) {
+        window.clearTimeout(menuCloseTimeoutRef.current);
+      }
+    },
+    []
+  );
 
   useEffect(() => {
     if (typeof window === 'undefined' || !logoCircleRef.current || prefersReducedMotion) {
@@ -182,10 +222,89 @@ export default function SiteHeader({
   }, [prefersReducedMotion]);
 
   const handleNavigate = useCallback((id) => {
+    if (menuCloseTimeoutRef.current !== null) {
+      window.clearTimeout(menuCloseTimeoutRef.current);
+      menuCloseTimeoutRef.current = null;
+    }
+
     onNavigate?.(id);
     setHoveredId(null);
     setMenuOpen(false);
   }, [onNavigate]);
+
+  const openMenuAt = (anchorX, anchorY) => {
+    const panelWidth = Math.min(320, window.innerWidth - 32);
+    const viewportPanelMaxHeight = Math.min(window.innerHeight * 0.75, 576);
+    const expectedPanelHeight = Math.min(viewportPanelMaxHeight, 340);
+    const availableBelow = Math.max(0, window.innerHeight - anchorY - 16);
+    const tetherLength = Math.min(
+      MENU_TETHER_LENGTH,
+      Math.max(32, availableBelow - expectedPanelHeight)
+    );
+    const panelMaxHeight = Math.max(
+      140,
+      Math.min(viewportPanelMaxHeight, availableBelow - tetherLength)
+    );
+    const maxLeft = Math.max(16, window.innerWidth - panelWidth - 16);
+    const left = Math.min(Math.max(anchorX - panelWidth, 16), maxLeft);
+    const top = anchorY + tetherLength;
+
+    setMenuPosition({
+      left,
+      top,
+      originX: anchorX - left,
+      originY: -tetherLength,
+      anchorX,
+      anchorY,
+      tetherLength,
+      panelMaxHeight,
+    });
+    setMenuOpen(true);
+  };
+
+  const openMenuFromButton = () => {
+    const bounds = menuButtonRef.current?.getBoundingClientRect();
+
+    if (bounds) {
+      openMenuAt(bounds.right, bounds.bottom);
+    }
+  };
+
+  const handleMenuPointerEnter = (event) => {
+    if (event.pointerType !== 'mouse') {
+      return;
+    }
+
+    if (menuCloseTimeoutRef.current !== null) {
+      window.clearTimeout(menuCloseTimeoutRef.current);
+      menuCloseTimeoutRef.current = null;
+    }
+
+    openMenuAt(event.clientX, event.clientY);
+  };
+
+  const handleMenuPanelPointerEnter = () => {
+    if (menuCloseTimeoutRef.current !== null) {
+      window.clearTimeout(menuCloseTimeoutRef.current);
+      menuCloseTimeoutRef.current = null;
+    }
+  };
+
+  const handleMenuPointerLeave = (event) => {
+    if (event.pointerType !== 'mouse') {
+      return;
+    }
+
+    if (menuCloseTimeoutRef.current !== null) {
+      window.clearTimeout(menuCloseTimeoutRef.current);
+    }
+
+    menuCloseTimeoutRef.current = window.setTimeout(() => {
+      setHoveredId(null);
+      setMenuOpen(false);
+      menuCloseTimeoutRef.current = null;
+    }, 500);
+  };
 
   return (
     <Motion.header
@@ -242,7 +361,10 @@ export default function SiteHeader({
             </a>
           </div>
 
-          <div className="flex shrink-0 items-center gap-1.5 rounded-full border border-border/60 bg-background/46 p-1.5 sm:gap-3">
+          <div
+            ref={menuRegionRef}
+            className="flex shrink-0 items-center gap-1.5 rounded-full border border-border/60 bg-background/46 p-1.5 sm:gap-3"
+          >
             <ThemeToggle theme={theme} onToggle={onToggleTheme} />
 
             <Magnetic strength={8}>
@@ -256,8 +378,28 @@ export default function SiteHeader({
             </Magnetic>
 
             <Motion.button
+              ref={menuButtonRef}
               type="button"
-              onClick={() => setMenuOpen((current) => !current)}
+              onClick={(event) => {
+                const supportsHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+                if (!supportsHover && menuOpen) {
+                  setMenuOpen(false);
+                  return;
+                }
+
+                if (event.clientX || event.clientY) {
+                  openMenuAt(event.clientX, event.clientY);
+                } else {
+                  openMenuFromButton();
+                }
+              }}
+              onPointerEnter={handleMenuPointerEnter}
+              onPointerLeave={handleMenuPointerLeave}
+              onFocus={(event) => {
+                if (event.currentTarget.matches(':focus-visible')) {
+                  openMenuFromButton();
+                }
+              }}
               whileTap={{ scale: 0.96 }}
               className="inline-flex h-10 items-center gap-2 rounded-full border border-border bg-background/70 px-3 text-foreground sm:h-11 sm:px-4"
               aria-expanded={menuOpen}
@@ -276,125 +418,187 @@ export default function SiteHeader({
           </div>
         </Motion.div>
 
-        <AnimatePresence initial={false}>
-          {menuOpen ? (
-            <Motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={
-                prefersReducedMotion
-                  ? { duration: 0 }
-                  : { duration: 0.22, ease: [0.22, 1, 0.36, 1] }
-              }
-              className="site-menu-overlay fixed inset-0 z-[60] flex items-center justify-center overflow-y-auto bg-[color:color-mix(in_srgb,var(--theme-accent)_22%,rgba(7,16,48,0.18))] px-4 py-6 backdrop-blur-[18px] sm:px-6"
-              onClick={() => {
-                setHoveredId(null);
-                setMenuOpen(false);
-              }}
-            >
-              <Motion.div
-                initial={
-                  prefersReducedMotion
-                    ? { opacity: 0 }
-                    : { opacity: 0, y: 26, scale: 0.94 }
-                }
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                exit={
-                  prefersReducedMotion
-                    ? { opacity: 0 }
-                    : { opacity: 0, y: 18, scale: 0.97 }
-                }
-                transition={
-                  prefersReducedMotion
-                    ? { duration: 0 }
-                    : { duration: 0.28, ease: [0.22, 1, 0.36, 1] }
-                }
-                className="site-menu-panel nav-glass w-full max-w-[42rem] max-h-[min(82dvh,44rem)] overflow-y-auto rounded-[1.8rem] p-3 shadow-[var(--theme-shadow-lg)] sm:rounded-[2.2rem] sm:p-4 lg:p-5"
-                id="site-navigation-panel"
-                onClick={(event) => event.stopPropagation()}
-              >
-                <div className="mb-3 flex items-center justify-between rounded-[1.2rem] border border-border/60 bg-background/46 px-4 py-3">
-                  <div>
-                    <p className="text-[0.68rem] font-semibold uppercase tracking-[0.24em] text-foreground-muted">
-                      Navigation
-                    </p>
-                    <p className="mt-1 text-sm font-semibold text-foreground">{profile.name}</p>
-                  </div>
+        {typeof document !== 'undefined'
+          ? createPortal(
+              <>
+                {menuOpen && menuPosition ? (
+                  <svg
+                    ref={menuTetherRef}
+                    aria-hidden="true"
+                    viewBox="0 0 40 100"
+                    preserveAspectRatio="none"
+                    className="site-menu-tether"
+                    style={{
+                      left: menuPosition.anchorX - 20,
+                      top: menuPosition.anchorY,
+                      width: 40,
+                      height: menuPosition.tetherLength,
+                      zIndex: 109,
+                    }}
+                    onPointerEnter={handleMenuPanelPointerEnter}
+                    onPointerLeave={handleMenuPointerLeave}
+                  >
+                    <rect
+                      className="site-menu-tether__hit-area"
+                      x="0"
+                      y="0"
+                      width="40"
+                      height="100"
+                    />
+                    {Array.from({ length: 9 }, (_, index) => {
+                      const y = 4 + index * 11.5;
 
-                  <div className="flex items-center">
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setHoveredId(null);
-                        setMenuOpen(false);
-                      }}
-                      className="inline-flex items-center justify-center rounded-full border border-border bg-background/72 px-3 py-1.5 text-[0.68rem] font-semibold uppercase tracking-[0.18em] text-foreground transition-colors duration-300 hover:border-accent/28 hover:text-accent"
-                    >
-                      Close
-                    </button>
-                  </div>
-                </div>
+                      return (
+                        <line
+                          key={index}
+                          className="site-menu-tether__rung"
+                          x1="9"
+                          y1={y}
+                          x2="31"
+                          y2={y}
+                        />
+                      );
+                    })}
+                    <path
+                      className="site-menu-tether__strand"
+                      d="M9 0 C32 12,32 25,9 37 S-14 62,9 75 S32 88,9 100"
+                    />
+                    <path
+                      className="site-menu-tether__strand site-menu-tether__strand--second"
+                      d="M31 0 C8 12,8 25,31 37 S54 62,31 75 S8 88,31 100"
+                    />
+                  </svg>
+                ) : null}
 
-                <nav
-                  className="grid gap-2 sm:grid-cols-2"
-                  onPointerLeave={() => setHoveredId(null)}
-                >
-                  {navigation.map((item) => (
-                    <a
-                      key={item.id}
-                      href={`#${item.id}`}
-                      onClick={(event) => {
-                        event.preventDefault();
-                        handleNavigate(item.id);
+                <AnimatePresence initial={false}>
+                  {menuOpen ? (
+                    <Motion.div
+                      ref={menuPanelRef}
+                      initial={
+                        prefersReducedMotion
+                          ? { opacity: 0 }
+                          : {
+                              opacity: 0,
+                              y: 0,
+                              scaleY: 0.04,
+                              clipPath: 'inset(0% 0% 100% 0% round 1.7rem)',
+                            }
+                      }
+                      animate={{
+                        opacity: 1,
+                        y: 0,
+                        scaleY: 1,
+                        clipPath: 'inset(0% 0% 0% 0% round 1.7rem)',
                       }}
-                      onPointerEnter={() => setHoveredId(item.id)}
-                      onFocus={() => setHoveredId(item.id)}
-                      onBlur={() => setHoveredId(null)}
-                      aria-current={activeId === item.id ? 'page' : undefined}
-                      className={`relative isolate rounded-[1.15rem] px-4 py-3 text-sm font-semibold transition-colors duration-300 ${
-                        highlightedId === item.id
-                          ? 'text-accent-foreground'
-                          : 'border border-border/60 bg-background/50 text-foreground'
-                      }`}
+                      exit={
+                        prefersReducedMotion
+                          ? { opacity: 0 }
+                          : {
+                              opacity: 0,
+                              y: 0,
+                              scaleY: 0.04,
+                              clipPath: 'inset(0% 0% 100% 0% round 1.7rem)',
+                            }
+                      }
+                      transition={
+                        prefersReducedMotion
+                          ? { duration: 0 }
+                          : { duration: 0.42, ease: [0.2, 0.72, 0.28, 1] }
+                      }
+                      style={{
+                        position: 'fixed',
+                        left: menuPosition?.left ?? 16,
+                        top: menuPosition?.top ?? 16,
+                        maxHeight: menuPosition?.panelMaxHeight ?? 576,
+                        transformOrigin: `${menuPosition?.originX ?? 304}px ${menuPosition?.originY ?? -MENU_TETHER_LENGTH}px`,
+                        zIndex: 110,
+                      }}
+                      className="site-menu-panel site-menu-scroll fixed w-[min(20rem,calc(100vw-2rem))] overflow-y-auto rounded-[1.7rem] p-3 shadow-[var(--theme-shadow-lg)] sm:rounded-[2rem] sm:p-4"
+                      onPointerEnter={handleMenuPanelPointerEnter}
+                      onPointerLeave={handleMenuPointerLeave}
+                      id="site-navigation-panel"
                     >
-                      {highlightedId === item.id ? (
-                        <Motion.div
-                          layoutId="mobile-nav-highlight"
-                          className="absolute inset-0 -z-10 rounded-[1.15rem] border border-accent/26 bg-accent"
-                          transition={{
-                            type: 'spring',
-                            stiffness: 420,
-                            damping: 34,
-                            mass: 0.5,
+                      <div aria-hidden="true" className="site-menu-scroll-roll" />
+
+                      <div className="mb-3 flex items-center justify-between rounded-[1.2rem] border border-border/60 bg-background/46 px-4 py-3">
+                        <div>
+                          <p className="text-[0.68rem] font-semibold uppercase tracking-[0.24em] text-foreground-muted">
+                            Navigation
+                          </p>
+                          <p className="mt-1 text-sm font-semibold text-foreground">{profile.name}</p>
+                        </div>
+
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setHoveredId(null);
+                            setMenuOpen(false);
                           }}
+                          className="inline-flex items-center justify-center rounded-full border border-border bg-background/72 px-3 py-1.5 text-[0.68rem] font-semibold uppercase tracking-[0.18em] text-foreground transition-colors duration-300 hover:border-accent/28 hover:text-accent"
                         >
-                          <span className="pointer-events-none absolute inset-x-4 top-0 h-px bg-gradient-to-r from-transparent via-white/70 to-transparent" />
-                        </Motion.div>
-                      ) : null}
+                          Close
+                        </button>
+                      </div>
 
-                      <span className="relative z-10">{item.label}</span>
-                    </a>
-                  ))}
+                      <nav className="flex flex-col gap-2" aria-label="Site navigation">
+                        {navigation.map((item) => (
+                          <a
+                            key={item.id}
+                            href={`#${item.id}`}
+                            onClick={(event) => {
+                              event.preventDefault();
+                              handleNavigate(item.id);
+                            }}
+                            onPointerEnter={() => setHoveredId(item.id)}
+                            onFocus={() => setHoveredId(item.id)}
+                            onBlur={() => setHoveredId(null)}
+                            aria-current={activeId === item.id ? 'page' : undefined}
+                            className={`site-menu-scroll-link relative isolate rounded-[1.15rem] px-4 py-3 text-sm font-semibold transition-colors duration-300 ${
+                              highlightedId === item.id ? 'site-menu-scroll-link--active' : ''
+                            }`}
+                          >
+                            {highlightedId === item.id ? (
+                              <Motion.div
+                                layoutId="mobile-nav-highlight"
+                                className="absolute inset-0 -z-10 rounded-[1.15rem] border border-accent/26 bg-accent"
+                                transition={{
+                                  type: 'spring',
+                                  stiffness: 420,
+                                  damping: 34,
+                                  mass: 0.5,
+                                }}
+                              >
+                                <span className="pointer-events-none absolute inset-x-4 top-0 h-px bg-gradient-to-r from-transparent via-white/70 to-transparent" />
+                              </Motion.div>
+                            ) : null}
 
-                  <Magnetic>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setHoveredId(null);
-                        setMenuOpen(false);
-                        onOpenResume();
-                      }}
-                      className="button-primary mt-2 sm:col-span-2"
-                    >
-                      View Resume
-                    </button>
-                  </Magnetic>
-                </nav>
-              </Motion.div>
-            </Motion.div>
-          ) : null}
-        </AnimatePresence>
+                            <span className="relative z-10">{item.label}</span>
+                          </a>
+                        ))}
+
+                        <Magnetic>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              setHoveredId(null);
+                              setMenuOpen(false);
+                              onOpenResume();
+                            }}
+                            className="button-primary mt-2 w-full"
+                          >
+                            View Resume
+                          </button>
+                        </Magnetic>
+                      </nav>
+
+                      <div aria-hidden="true" className="site-menu-scroll-roll site-menu-scroll-roll--bottom" />
+                    </Motion.div>
+                  ) : null}
+                </AnimatePresence>
+              </>,
+              document.body
+            )
+          : null}
       </div>
     </Motion.header>
   );

@@ -1550,6 +1550,80 @@ html[data-theme='dark'] {
     -webkit-overflow-scrolling: touch;
   }
 
+  .site-menu-scroll {
+    isolation: isolate;
+    border: 1px solid #a88d5d;
+    background:
+      radial-gradient(ellipse at 18% 0%, rgba(255, 255, 255, 0.72), transparent 42%),
+      linear-gradient(145deg, #f8efd8 0%, #efe0bb 52%, #e8d5a9 100%);
+    color: #382f20;
+    box-shadow:
+      0 24px 58px rgba(35, 25, 12, 0.3),
+      inset 0 1px 0 rgba(255, 255, 255, 0.8),
+      inset 0 0 24px rgba(135, 101, 43, 0.12);
+    scrollbar-color: #9c7c45 #eadbb9;
+  }
+
+  .site-menu-scroll-roll {
+    height: 0.78rem;
+    margin: -0.3rem 0.1rem 0.85rem;
+    border: 1px solid #a88d5d;
+    border-radius: 999px;
+    background: linear-gradient(180deg, #fff8e7 0%, #ddc491 50%, #f6e8c7 100%);
+    box-shadow:
+      0 3px 5px rgba(58, 42, 18, 0.18),
+      inset 0 1px 2px rgba(255, 255, 255, 0.86);
+  }
+
+  .site-menu-scroll-roll--bottom {
+    margin: 0.85rem 0.1rem -0.3rem;
+  }
+
+  .site-menu-scroll-link {
+    border: 1px solid rgba(106, 81, 39, 0.22);
+    background: rgba(255, 250, 235, 0.48);
+    color: #493b26;
+  }
+
+  .site-menu-scroll-link:hover,
+  .site-menu-scroll-link:focus-visible {
+    border-color: rgba(106, 81, 39, 0.48);
+    background: rgba(255, 250, 235, 0.78);
+    outline: none;
+  }
+
+  .site-menu-scroll-link--active {
+    color: var(--theme-accent-foreground);
+  }
+
+  .site-menu-tether {
+    position: fixed;
+    display: block;
+    overflow: visible;
+    pointer-events: all;
+  }
+
+  .site-menu-tether__hit-area {
+    fill: transparent;
+  }
+
+  .site-menu-tether__rung {
+    stroke: #b3935c;
+    stroke-linecap: round;
+    stroke-width: 2.2;
+  }
+
+  .site-menu-tether__strand {
+    fill: none;
+    stroke: #735a33;
+    stroke-linecap: round;
+    stroke-width: 2.6;
+  }
+
+  .site-menu-tether__strand--second {
+    stroke: #b18b4e;
+  }
+
   .project-modal-watermark {
     position: absolute;
     right: clamp(1.25rem, 3vw, 2.25rem);
