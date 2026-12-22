@@ -7,7 +7,7 @@ import { MOTION_EASE } from './motion';
 
 const LOGO_MAGNET_RADIUS = 100;
 const LOGO_MAGNET_STRENGTH = 18;
-const MENU_TETHER_LENGTH = 6 * (96 / 2.54);
+const MENU_TETHER_LENGTH = 3 * (96 / 2.54);
 
 export default function SiteHeader({
   theme,
@@ -246,15 +246,19 @@ export default function SiteHeader({
       Math.min(viewportPanelMaxHeight, availableBelow - tetherLength)
     );
     const maxLeft = Math.max(16, window.innerWidth - panelWidth - 16);
-    const left = Math.min(Math.max(anchorX - panelWidth, 16), maxLeft);
+    const left = Math.min(
+      Math.max(anchorX - panelWidth / 2, 16),
+      maxLeft
+    );
+    const tetherCenterX = left + panelWidth / 2;
     const top = anchorY + tetherLength;
 
     setMenuPosition({
       left,
       top,
-      originX: anchorX - left,
+      originX: tetherCenterX - left,
       originY: -tetherLength,
-      anchorX,
+      tetherCenterX,
       anchorY,
       tetherLength,
       panelMaxHeight,
@@ -266,7 +270,7 @@ export default function SiteHeader({
     const bounds = menuButtonRef.current?.getBoundingClientRect();
 
     if (bounds) {
-      openMenuAt(bounds.right, bounds.bottom);
+      openMenuAt((bounds.left + bounds.right) / 2, bounds.bottom);
     }
   };
 
@@ -280,7 +284,7 @@ export default function SiteHeader({
       menuCloseTimeoutRef.current = null;
     }
 
-    openMenuAt(event.clientX, event.clientY);
+    openMenuFromButton();
   };
 
   const handleMenuPanelPointerEnter = () => {
@@ -380,18 +384,14 @@ export default function SiteHeader({
             <Motion.button
               ref={menuButtonRef}
               type="button"
-              onClick={(event) => {
+              onClick={() => {
                 const supportsHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
                 if (!supportsHover && menuOpen) {
                   setMenuOpen(false);
                   return;
                 }
 
-                if (event.clientX || event.clientY) {
-                  openMenuAt(event.clientX, event.clientY);
-                } else {
-                  openMenuFromButton();
-                }
+                openMenuFromButton();
               }}
               onPointerEnter={handleMenuPointerEnter}
               onPointerLeave={handleMenuPointerLeave}
@@ -425,13 +425,13 @@ export default function SiteHeader({
                   <svg
                     ref={menuTetherRef}
                     aria-hidden="true"
-                    viewBox="0 0 40 100"
+                    viewBox="0 0 48 100"
                     preserveAspectRatio="none"
                     className="site-menu-tether"
                     style={{
-                      left: menuPosition.anchorX - 20,
+                      left: menuPosition.tetherCenterX - 24,
                       top: menuPosition.anchorY,
-                      width: 40,
+                      width: 48,
                       height: menuPosition.tetherLength,
                       zIndex: 109,
                     }}
@@ -442,30 +442,16 @@ export default function SiteHeader({
                       className="site-menu-tether__hit-area"
                       x="0"
                       y="0"
-                      width="40"
+                      width="48"
                       height="100"
                     />
-                    {Array.from({ length: 9 }, (_, index) => {
-                      const y = 4 + index * 11.5;
-
-                      return (
-                        <line
-                          key={index}
-                          className="site-menu-tether__rung"
-                          x1="9"
-                          y1={y}
-                          x2="31"
-                          y2={y}
-                        />
-                      );
-                    })}
                     <path
                       className="site-menu-tether__strand"
-                      d="M9 0 C32 12,32 25,9 37 S-14 62,9 75 S32 88,9 100"
+                      d="M24 0 C11 8,11 17,24 25 S37 42,24 50 S11 67,24 75 S37 92,24 100"
                     />
                     <path
                       className="site-menu-tether__strand site-menu-tether__strand--second"
-                      d="M31 0 C8 12,8 25,31 37 S54 62,31 75 S8 88,31 100"
+                      d="M24 0 C37 8,37 17,24 25 S11 42,24 50 S37 67,24 75 S11 92,24 100"
                     />
                   </svg>
                 ) : null}
@@ -520,7 +506,7 @@ export default function SiteHeader({
                     >
                       <div aria-hidden="true" className="site-menu-scroll-roll" />
 
-                      <div className="mb-3 flex items-center justify-between rounded-[1.2rem] border border-border/60 bg-background/46 px-4 py-3">
+                      <div className="site-menu-scroll-header mb-3 flex items-center justify-between rounded-[1.2rem] px-4 py-3">
                         <div>
                           <p className="text-[0.68rem] font-semibold uppercase tracking-[0.24em] text-foreground-muted">
                             Navigation
@@ -534,7 +520,7 @@ export default function SiteHeader({
                             setHoveredId(null);
                             setMenuOpen(false);
                           }}
-                          className="inline-flex items-center justify-center rounded-full border border-border bg-background/72 px-3 py-1.5 text-[0.68rem] font-semibold uppercase tracking-[0.18em] text-foreground transition-colors duration-300 hover:border-accent/28 hover:text-accent"
+                          className="site-menu-scroll-close inline-flex items-center justify-center rounded-full px-3 py-1.5 text-[0.68rem] font-semibold uppercase tracking-[0.18em] transition-colors duration-300"
                         >
                           Close
                         </button>

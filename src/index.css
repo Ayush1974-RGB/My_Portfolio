@@ -1552,44 +1552,66 @@ html[data-theme='dark'] {
 
   .site-menu-scroll {
     isolation: isolate;
-    border: 1px solid #a88d5d;
+    border: 1px solid rgba(67, 112, 255, 0.62);
     background:
-      radial-gradient(ellipse at 18% 0%, rgba(255, 255, 255, 0.72), transparent 42%),
-      linear-gradient(145deg, #f8efd8 0%, #efe0bb 52%, #e8d5a9 100%);
-    color: #382f20;
+      radial-gradient(ellipse at 18% 0%, rgba(37, 83, 220, 0.16), transparent 46%),
+      linear-gradient(145deg, #090b12 0%, #030407 60%, #080b14 100%);
+    color: #f4f6ff;
     box-shadow:
-      0 24px 58px rgba(35, 25, 12, 0.3),
-      inset 0 1px 0 rgba(255, 255, 255, 0.8),
-      inset 0 0 24px rgba(135, 101, 43, 0.12);
-    scrollbar-color: #9c7c45 #eadbb9;
+      0 24px 58px rgba(0, 0, 0, 0.58),
+      0 0 26px rgba(34, 78, 220, 0.12),
+      inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    scrollbar-color: #315ee8 #10131d;
   }
 
   .site-menu-scroll-roll {
     height: 0.78rem;
     margin: -0.3rem 0.1rem 0.85rem;
-    border: 1px solid #a88d5d;
+    border: 1px solid rgba(78, 117, 255, 0.7);
     border-radius: 999px;
-    background: linear-gradient(180deg, #fff8e7 0%, #ddc491 50%, #f6e8c7 100%);
+    background: linear-gradient(180deg, #141a2b 0%, #06080e 52%, #172144 100%);
     box-shadow:
-      0 3px 5px rgba(58, 42, 18, 0.18),
-      inset 0 1px 2px rgba(255, 255, 255, 0.86);
+      0 3px 8px rgba(0, 0, 0, 0.55),
+      inset 0 1px 2px rgba(255, 255, 255, 0.14);
   }
 
   .site-menu-scroll-roll--bottom {
     margin: 0.85rem 0.1rem -0.3rem;
   }
 
+  .site-menu-scroll-header {
+    border: 1px solid rgba(80, 112, 220, 0.3);
+    background: rgba(3, 5, 10, 0.88);
+    color: #f4f6ff;
+  }
+
+  .site-menu-scroll-header .text-foreground-muted {
+    color: #aab7e8;
+  }
+
+  .site-menu-scroll-close {
+    border: 1px solid rgba(113, 141, 255, 0.48);
+    background: #070a12;
+    color: #edf1ff;
+  }
+
+  .site-menu-scroll-close:hover {
+    border-color: #527aff;
+    color: #7e9cff;
+  }
+
   .site-menu-scroll-link {
-    border: 1px solid rgba(106, 81, 39, 0.22);
-    background: rgba(255, 250, 235, 0.48);
-    color: #493b26;
+    border: 1px solid rgba(112, 132, 190, 0.24);
+    background: rgba(6, 8, 14, 0.72);
+    color: #e9edff;
   }
 
   .site-menu-scroll-link:hover,
   .site-menu-scroll-link:focus-visible {
-    border-color: rgba(106, 81, 39, 0.48);
-    background: rgba(255, 250, 235, 0.78);
-    outline: none;
+    border-color: rgba(74, 113, 255, 0.76);
+    background: rgba(28, 54, 133, 0.42);
+    outline: 2px solid rgba(74, 113, 255, 0.4);
+    outline-offset: 2px;
   }
 
   .site-menu-scroll-link--active {
@@ -1607,21 +1629,17 @@ html[data-theme='dark'] {
     fill: transparent;
   }
 
-  .site-menu-tether__rung {
-    stroke: #b3935c;
-    stroke-linecap: round;
-    stroke-width: 2.2;
-  }
-
   .site-menu-tether__strand {
     fill: none;
-    stroke: #735a33;
+    stroke: #03050a;
     stroke-linecap: round;
-    stroke-width: 2.6;
+    stroke-width: 9;
   }
 
   .site-menu-tether__strand--second {
-    stroke: #b18b4e;
+    stroke: #315ee8;
+    stroke-width: 4;
+    filter: drop-shadow(0 0 3px rgba(49, 94, 232, 0.62));
   }
 
   .project-modal-watermark {
